@@ -1,123 +1,55 @@
 # Invoice Dashboard
 
-## Features
+A freelancer-style invoicing dashboard: track what you've billed, what's been collected, and what's due next.
+Everything runs in the browser — there is no backend, and your data is stored in `localStorage`.
 
-| Feature             | Description                                                                    |
-| ------------------- | ------------------------------------------------------------------------------ |
-| **AI-Powered**      | Intelligent invoice analytics and dashboard using modern AI/ML techniques      |
-| **Demo Mode**       | Works without API key — shows sample results with clear "Demo Mode" indicators |
-| **Instant Results** | Get complete invoice stats and charts in seconds, not hours of manual work     |
-| **Goal-Focused**    | Track revenue, overdue invoices, and more — adapts to your business needs      |
-| **Budget Aware**    | Specify budget goals and get insights that fit your targets                    |
-| **Time Conscious**  | Quick stats for busy days, or deep dives when you have time                    |
-| **Context Chips**   | One-click filters for paid, unpaid, overdue, and more                          |
+**Live demo:** https://dashboard-invoice2.netlify.app
 
----
-
-## Tech Stack
-
-| Layer     | Technology                                              |
-| --------- | ------------------------------------------------------- |
-| Framework | React (Create React App)                                |
-| Styling   | Tailwind CSS                                            |
-| Charts    | Chart.js (or similar, depending on your implementation) |
-| Language  | JavaScript                                              |
-| State     | React Context API / Redux (if used)                     |
-
-# E-Commerce Frontend
-
-<p><b>Modern React + Tailwind CSS e-commerce frontend</b> — fast, responsive, and easy to extend.</p>
-
-<p>
-<img src="https://img.shields.io/badge/React-18.x-61dafb?logo=react" />
-<img src="https://img.shields.io/badge/TailwindCSS-3.x-38bdf8?logo=tailwindcss" />
-<img src="https://img.shields.io/badge/Redux-Toolkit-764abc?logo=redux" />
-<img src="https://img.shields.io/badge/License-MIT-green" />
-</p>
-
----
+![Invoice dashboard](docs/screenshot.png)
 
 ## Features
 
-| Feature            | Description                                               |
-| ------------------ | --------------------------------------------------------- |
-| 🛒 Product Listing | Browse all products on the Home page                      |
-| 🔍 Product Detail  | View details, images, and price for each product          |
-| 🛍️ Cart            | Add/remove products, view cart summary, update quantities |
-| 💳 Checkout        | Simple checkout page for order review                     |
-| 💾 Local Cache     | Fast product caching with custom React hook               |
-| ⏳ Loading States  | Loading indicator for async actions                       |
-| 📱 Responsive UI   | Mobile-first, built with Tailwind CSS                     |
-| ⚡ Fast & Modern   | Optimized for performance and developer experience        |
+- **Invoice list** with status filters (Paid, Pending, Overdue, Draft, …), search by client / invoice id, and sorting by due date, amount or client.
+- **Create invoice** in an accessible modal (native `<dialog>`) with validation. New invoices persist across reloads.
+- **Mark as paid** straight from a card — totals, collection health and reminders update immediately.
+- **Export CSV** of the currently filtered list. Cells that start with `=`, `+`, `-` or `@` are escaped to prevent spreadsheet formula injection.
+- **Income trend chart** (Recharts) with 3M / 6M / 12M ranges and a screen-reader summary.
+- **Reminders** are computed from real due dates (unpaid invoices due within 7 days).
+- **Reset demo data** restores the seed invoices at any time.
 
----
+Seed data is generated relative to today's date, so the demo always looks current.
 
-## Demo Mode
+## Tech stack
 
-No backend? No problem!
+| Layer    | Technology                                    |
+| -------- | --------------------------------------------- |
+| Framework| React 19 (Create React App)                   |
+| Styling  | Tailwind CSS 3                                |
+| Charts   | Recharts 3                                    |
+| Storage  | `localStorage` (key `invoice-dashboard:invoices:v1`) |
+| Tests    | Jest + React Testing Library                  |
 
-This app can be run in demo mode with mock product data:
+## Getting started
 
-- Instantly loads sample products for testing and development
-- No API keys or backend required
-- No errors, just a smooth experience
+```bash
+npm install
+npm start          # http://localhost:3000
+npm test           # unit + UI tests
+npm run build      # production build in ./build
+```
 
----
+## Project structure
 
-## Tech Stack
+```
+src/
+  components/   InvoiceCard, IncomeChart, CreateInvoiceDialog, …
+  data/         seed invoices + chart series
+  hooks/        useInvoices (state + persistence)
+  pages/        Dashboard
+  utils/        csv export helpers (with tests)
+```
 
-| Layer     | Technology                     |
-| --------- | ------------------------------ |
-| Framework | React 18, Create React App     |
-| Styling   | Tailwind CSS 3                 |
-| State     | Redux Toolkit                  |
-| API       | Custom fetch (productsApis.js) |
-| Testing   | Jest, React Testing Library    |
-| Tooling   | ESLint, Prettier               |
+## Notes
 
----
-
-## Project Structure
-
-frontend-e-commerce/
-├── package.json # Project dependencies & scripts
-├── tailwind.config.js # Tailwind CSS configuration
-├── public/ # Static assets (HTML, manifest, robots)
-│ ├── index.html
-│ ├── manifest.json
-│ └── robots.txt
-├── src/ # Source code
-│ ├── App.js # Main app component
-│ ├── App.css # App styles
-│ ├── index.js # Entry point
-│ ├── api/
-│ │ └── productsApis.js # Product API calls
-│ ├── components/ # Reusable UI components
-│ │ ├── Header.jsx # App header
-│ │ ├── Loading.jsx # Loading spinner
-│ │ └── ProductCard.jsx # Product display card
-│ ├── hooks/
-│ │ └── useLocalCache.js # Local cache hook
-│ ├── pages/ # App pages
-│ │ ├── Cart.jsx # Cart page
-│ │ ├── Checkout.jsx # Checkout page
-│ │ ├── Home.jsx # Home/product list
-│ │ └── Product.jsx # Product detail
-│ └── store/ # Redux store & slices
-│ ├── cartSlice.js # Cart state
-│ ├── productSlice.js # Product state
-│ └── index.js # Store setup
-
----
-
-## Scripts
-
-| Command       | Description              |
-| ------------- | ------------------------ |
-| npm start     | Start development server |
-| npm test      | Run tests                |
-| npm run build | Build for production     |
-
----
-
-Bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+- "Upload PDF" is intentionally disabled — it is a placeholder for a future backend integration.
+- This is a demo: there is no authentication and no data leaves your browser.

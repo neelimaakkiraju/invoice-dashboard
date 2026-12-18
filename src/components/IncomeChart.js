@@ -25,6 +25,8 @@ export default function IncomeChart({ data, range, onRangeChange }) {
           {ranges.map((option) => (
             <button
               key={option}
+              type="button"
+              aria-pressed={range === option}
               onClick={() => onRangeChange(option)}
               className={`text-xs px-3 py-1.5 rounded-full border transition-colors ${
                 range === option
@@ -38,7 +40,10 @@ export default function IncomeChart({ data, range, onRangeChange }) {
         </div>
       </div>
 
-      <div className="h-72 w-full">
+      <p className="sr-only">
+        {`Billed ${data[0]?.billed?.toLocaleString("en-IN")} in ${data[0]?.month} rising to ${data[data.length - 1]?.billed?.toLocaleString("en-IN")} in ${data[data.length - 1]?.month}; collected ${data[data.length - 1]?.collected?.toLocaleString("en-IN")} in ${data[data.length - 1]?.month}.`}
+      </p>
+      <div className="h-72 w-full" role="img" aria-label={`Income trend chart for the last ${data.length} months`}>
         <ResponsiveContainer width="100%" height="100%">
           <AreaChart data={data} margin={{ left: 0, right: 0, top: 10 }}>
             <defs>

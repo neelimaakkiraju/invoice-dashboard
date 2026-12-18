@@ -1,7 +1,7 @@
 import React from "react";
 import { CgBell } from "react-icons/cg";
 import { LuPencil } from "react-icons/lu";
-import { FiArrowUpRight } from "react-icons/fi";
+import { FiCheckCircle } from "react-icons/fi";
 
 const statusStyles = {
   Paid: "bg-emerald-50 text-emerald-700 border border-emerald-100",
@@ -27,6 +27,7 @@ export default function InvoiceCard({
   invoiceId,
   project,
   priority,
+  onMarkPaid,
 }) {
   const showBell = status === "Overdue" || status === "Awaited";
   const showPencil = status === "Draft";
@@ -53,8 +54,8 @@ export default function InvoiceCard({
           <span className={`px-3 py-1.5 text-xs font-semibold rounded-full ${pillStyle}`}>
             {status}
           </span>
-          {showBell && <CgBell className="text-slate-400 h-5 w-5" />}
-          {showPencil && <LuPencil className="text-slate-400 h-5 w-5" />}
+          {showBell && <CgBell className="text-slate-400 h-5 w-5" aria-label="Reminder scheduled" role="img" />}
+          {showPencil && <LuPencil className="text-slate-400 h-5 w-5" aria-label="Draft" role="img" />}
         </div>
       </div>
 
@@ -68,9 +69,16 @@ export default function InvoiceCard({
           )}
         </div>
         <div className="flex items-center gap-2">
-          <button className="text-xs font-semibold text-purple-700 flex items-center gap-1 hover:underline">
-            View details <FiArrowUpRight className="h-4 w-4" />
-          </button>
+          {status !== "Paid" && status !== "Draft" && onMarkPaid && (
+            <button
+              type="button"
+              onClick={onMarkPaid}
+              aria-label={`Mark invoice ${invoiceId} as paid`}
+              className="text-xs font-semibold text-purple-700 flex items-center gap-1 hover:underline"
+            >
+              Mark as paid <FiCheckCircle className="h-4 w-4" aria-hidden="true" />
+            </button>
+          )}
         </div>
       </div>
     </div>
