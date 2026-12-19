@@ -44,7 +44,7 @@ export default function CreateInvoiceDialog({ open, onClose, onCreate }) {
   };
 
   const input =
-    "mt-1 w-full rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-sm text-slate-900 focus:border-purple-500 focus:outline-none focus:ring-2 focus:ring-purple-200";
+    "mt-1 w-full rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-sm text-slate-900 focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-200";
 
   return (
     <dialog
@@ -105,10 +105,10 @@ export default function CreateInvoiceDialog({ open, onClose, onCreate }) {
         </div>
 
         <div className="flex justify-end gap-2 pt-2">
-          <button type="button" onClick={onClose} className="rounded-2xl border border-slate-200 px-4 py-2.5 text-sm font-semibold text-slate-700 hover:border-purple-200">
+          <button type="button" onClick={onClose} className="rounded-2xl border border-slate-200 px-4 py-2.5 text-sm font-semibold text-slate-700 hover:border-brand-200">
             Cancel
           </button>
-          <button type="submit" className="rounded-2xl bg-purple-600 px-5 py-2.5 text-sm font-semibold text-white shadow-md hover:bg-purple-700">
+          <button type="submit" className="rounded-2xl bg-brand-600 px-5 py-2.5 text-sm font-semibold text-white shadow-md hover:bg-brand-700">
             Create invoice
           </button>
         </div>

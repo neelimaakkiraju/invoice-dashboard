@@ -16,22 +16,24 @@ export default function IncomeChart({ data, range, onRangeChange }) {
     <div className="w-full space-y-4">
       <div className="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between">
         <div>
-          <h2 className="text-lg font-semibold text-slate-900">Income Trend</h2>
+          <h2 className="text-lg font-bold text-slate-900">Income Trend</h2>
           <p className="text-sm text-slate-500">
             Monthly billables vs. collections over your selected range.
           </p>
+          <div className="mt-2 flex gap-4 text-xs font-medium text-slate-500" aria-hidden="true">
+            <span className="inline-flex items-center gap-1.5"><span className="h-2 w-2 rounded-full bg-brand-500" />Billed</span>
+            <span className="inline-flex items-center gap-1.5"><span className="h-2 w-2 rounded-full bg-accent-400" />Collected</span>
+          </div>
         </div>
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-1 rounded-full bg-slate-100 p-1">
           {ranges.map((option) => (
             <button
               key={option}
               type="button"
               aria-pressed={range === option}
               onClick={() => onRangeChange(option)}
-              className={`text-xs px-3 py-1.5 rounded-full border transition-colors ${
-                range === option
-                  ? "bg-purple-600 text-white border-purple-600 shadow-sm"
-                  : "bg-white text-slate-600 border-slate-200 hover:border-purple-200 hover:text-purple-700"
+              className={`rounded-full px-3 py-1.5 text-xs font-semibold transition ${
+                range === option ? "bg-white text-brand-700 shadow-sm" : "text-slate-500 hover:text-slate-800"
               }`}
             >
               {option}
@@ -48,31 +50,33 @@ export default function IncomeChart({ data, range, onRangeChange }) {
           <AreaChart data={data} margin={{ left: 0, right: 0, top: 10 }}>
             <defs>
               <linearGradient id="income" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stopColor="#a855f7" stopOpacity={0.35} />
-                <stop offset="100%" stopColor="#a855f7" stopOpacity={0.05} />
+                <stop offset="0%" stopColor="#2AA3AE" stopOpacity={0.28} />
+                <stop offset="100%" stopColor="#2AA3AE" stopOpacity={0} />
               </linearGradient>
               <linearGradient id="collected" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stopColor="#fb7185" stopOpacity={0.35} />
-                <stop offset="100%" stopColor="#fb7185" stopOpacity={0.05} />
+                <stop offset="0%" stopColor="#7A97EA" stopOpacity={0.12} />
+                <stop offset="100%" stopColor="#7A97EA" stopOpacity={0} />
               </linearGradient>
             </defs>
-            <CartesianGrid strokeDasharray="4 4" stroke="#E5E7EB" />
+            <CartesianGrid strokeDasharray="4 4" stroke="#EEF2F4" vertical={false} />
             <XAxis
               dataKey="month"
               tickLine={false}
               axisLine={false}
-              tick={{ fill: "#6B7280", fontSize: 12 }}
+              tick={{ fill: "#94A3B8", fontSize: 12 }}
             />
             <YAxis
+              domain={[(min) => Math.max(0, Math.floor((min * 0.8) / 10000) * 10000), "auto"]}
+              width={52}
               tickLine={false}
               axisLine={false}
               tickFormatter={(val) => `₹${(val / 1000).toFixed(0)}k`}
-              tick={{ fill: "#6B7280", fontSize: 12 }}
+              tick={{ fill: "#94A3B8", fontSize: 12 }}
             />
             <Tooltip
               contentStyle={{
-                borderRadius: 12,
-                borderColor: "#E5E7EB",
+                borderRadius: 14,
+                borderColor: "#E2E8F0",
                 boxShadow:
                   "0 10px 30px rgba(0,0,0,0.08), 0 6px 10px rgba(0,0,0,0.04)",
               }}
@@ -81,17 +85,20 @@ export default function IncomeChart({ data, range, onRangeChange }) {
             <Area
               type="monotone"
               dataKey="billed"
-              stroke="#a855f7"
-              strokeWidth={2}
+              stroke="#2AA3AE"
+              strokeWidth={2.5}
               fill="url(#income)"
+              animationDuration={900}
               name="Billed"
             />
             <Area
               type="monotone"
               dataKey="collected"
-              stroke="#fb7185"
-              strokeWidth={2}
+              stroke="#7A97EA"
+              strokeWidth={2.5}
+              strokeDasharray="5 4"
               fill="url(#collected)"
+              animationDuration={900}
               name="Collected"
             />
           </AreaChart>
