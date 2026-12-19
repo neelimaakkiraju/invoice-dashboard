@@ -13,7 +13,7 @@ export default function Sidebar() {
   return (
     <aside className="sticky top-0 hidden h-screen w-20 flex-none flex-col items-center gap-2 bg-ink py-6 lg:flex">
       <div
-        className="mb-6 grid h-11 w-11 place-items-center rounded-2xl bg-gradient-to-br from-brand-300 to-brand-600 font-display text-lg font-extrabold text-ink shadow-[0_10px_24px_-10px_rgba(77,186,195,.9)]"
+        className="mb-6 grid h-11 w-11 place-items-center rounded-2xl bg-gradient-to-br from-brand-300 to-brand-600 font-display text-lg font-extrabold text-ink shadow-[0_10px_24px_-10px_rgba(82,196,149,.9)]"
         aria-hidden="true"
       >
         ₹

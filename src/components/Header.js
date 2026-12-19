@@ -6,7 +6,7 @@ export default function Header({ awaitedCount = 0, overdueCount = 0 }) {
   const greeting = hour < 12 ? "Good morning" : hour < 17 ? "Good afternoon" : "Good evening";
 
   return (
-    <header className="sticky top-0 z-20 border-b border-slate-200/60 bg-[#F4F8F9]/80 backdrop-blur-xl">
+    <header className="sticky top-0 z-20 border-b border-slate-200/60 bg-[#F5FBF8]/80 backdrop-blur-xl">
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-4 sm:px-6">
         <div className="flex items-center gap-3">
           <div

@@ -103,7 +103,7 @@ export default function Dashboard() {
 
       <main className="mx-auto max-w-6xl space-y-6 px-4 pb-16 pt-6 sm:px-6">
         <section className="grid gap-4 md:grid-cols-[2fr,1fr]">
-          <div className="relative isolate animate-fade-up overflow-hidden rounded-3xl bg-gradient-to-br from-brand-600 via-brand-700 to-ink p-6 text-white shadow-lift sm:p-7">
+          <div className="relative isolate animate-fade-up overflow-hidden rounded-3xl bg-gradient-to-br from-brand-400 via-brand-500 to-accent-500 p-6 text-white shadow-lift sm:p-7">
             <div aria-hidden="true" className="absolute -right-16 -top-20 -z-10 h-64 w-64 rounded-full border-[28px] border-white/5" />
             <div aria-hidden="true" className="absolute -bottom-24 right-24 -z-10 h-56 w-56 animate-drift rounded-full bg-brand-300/20 blur-2xl" />
             <p className="text-xs font-semibold uppercase tracking-wider text-brand-200">Create a new invoice</p>
@@ -159,8 +159,8 @@ export default function Dashboard() {
                   />
                   <defs>
                     <linearGradient id="ringGrad" x1="0" y1="0" x2="1" y2="1">
-                      <stop offset="0%" stopColor="#4DBAC3" />
-                      <stop offset="100%" stopColor="#5D7BDE" />
+                      <stop offset="0%" stopColor="#52C495" />
+                      <stop offset="100%" stopColor="#4890E2" />
                     </linearGradient>
                   </defs>
                 </svg>

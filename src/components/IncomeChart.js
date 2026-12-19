@@ -50,12 +50,12 @@ export default function IncomeChart({ data, range, onRangeChange }) {
           <AreaChart data={data} margin={{ left: 0, right: 0, top: 10 }}>
             <defs>
               <linearGradient id="income" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stopColor="#2AA3AE" stopOpacity={0.28} />
-                <stop offset="100%" stopColor="#2AA3AE" stopOpacity={0} />
+                <stop offset="0%" stopColor="#34AA7B" stopOpacity={0.28} />
+                <stop offset="100%" stopColor="#34AA7B" stopOpacity={0} />
               </linearGradient>
               <linearGradient id="collected" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stopColor="#7A97EA" stopOpacity={0.12} />
-                <stop offset="100%" stopColor="#7A97EA" stopOpacity={0} />
+                <stop offset="0%" stopColor="#62A9F1" stopOpacity={0.12} />
+                <stop offset="100%" stopColor="#62A9F1" stopOpacity={0} />
               </linearGradient>
             </defs>
             <CartesianGrid strokeDasharray="4 4" stroke="#EEF2F4" vertical={false} />
@@ -85,7 +85,7 @@ export default function IncomeChart({ data, range, onRangeChange }) {
             <Area
               type="monotone"
               dataKey="billed"
-              stroke="#2AA3AE"
+              stroke="#34AA7B"
               strokeWidth={2.5}
               fill="url(#income)"
               animationDuration={900}
@@ -94,7 +94,7 @@ export default function IncomeChart({ data, range, onRangeChange }) {
             <Area
               type="monotone"
               dataKey="collected"
-              stroke="#7A97EA"
+              stroke="#62A9F1"
               strokeWidth={2.5}
               strokeDasharray="5 4"
               fill="url(#collected)"
